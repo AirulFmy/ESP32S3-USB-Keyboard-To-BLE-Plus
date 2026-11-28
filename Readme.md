@@ -28,6 +28,7 @@ Additional Features implemented so far
 * ✅ Fixed NVS compatibility issue
 * ✅ Fixed ESP32-S3 runtime crash
 * ✅ Fixed BLE bond persistence across reboots
+* ✅ Added mouse feature through BleCombo library
 
 ## Disclaimer
 
