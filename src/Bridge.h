@@ -44,6 +44,13 @@ class Bridge {
     /** @brief Checks if the current keyboard input matches the device switch
      * combo. */
     static bool checkDeviceSwitchCombo(const uint8_t *keys);
+
+    /**
+     * @brief Callback for processing USB mouse reports.
+     * @param data Raw mouse report data.
+     * @param length Length of the report data.
+     */
+    static void onMouseReport(const uint8_t *data, size_t length);
 };
 
 #endif // BRIDGE_H

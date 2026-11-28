@@ -46,3 +46,25 @@ void BLEManager::setUniqueMac(uint8_t slot) {
             mac[1], mac[2], mac[3], mac[4], mac[5]);
     }
 }
+
+void BLEManager::sendMouseReport(uint8_t buttons, int8_t x, int8_t y) {
+    if (!isConnected())
+        return;
+
+    _bleCombo->move(x, y);
+
+    if (buttons & 0x01)
+        _bleCombo->press(MOUSE_LEFT);
+    else
+        _bleCombo->release(MOUSE_LEFT);
+
+    if (buttons & 0x02)
+        _bleCombo->press(MOUSE_RIGHT);
+    else
+        _bleCombo->release(MOUSE_RIGHT);
+
+    if (buttons & 0x04)
+        _bleCombo->press(MOUSE_MIDDLE);
+    else
+        _bleCombo->release(MOUSE_MIDDLE);
+}

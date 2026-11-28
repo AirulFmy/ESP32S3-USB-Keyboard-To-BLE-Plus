@@ -2,6 +2,7 @@
 #include <hid_usage_keyboard.h>
 
 KeyboardReportCallback USBManager::_keyboardCb = nullptr;
+MouseReportCallback USBManager::_mouseCb = nullptr;
 
 static QueueHandle_t hid_host_event_queue;
 
@@ -158,6 +159,16 @@ void USBManager::hid_host_interface_callback(
                 }
             }
         }
+        // TESTING : Delete later | BELOW
+        if (HID_PROTOCOL_MOUSE == dev_params.proto) {
+          _mouseCb(data, data_length);
+            Serial.print("[MOUSE] ");
+            for (size_t i = 0; i < data_length; i++) {
+                Serial.printf("%02X ", data[i]);
+            }
+            Serial.println();
+        }
+        // TESTING : Delete later | ABOVE
         break;
 
     case HID_HOST_INTERFACE_EVENT_DISCONNECTED:

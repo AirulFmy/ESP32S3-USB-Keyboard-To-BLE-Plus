@@ -26,6 +26,7 @@ void Bridge::begin() {
 
     // 4. Init USB
     USBManager::setKeyboardCallback(onKeyboardReport);
+    USBManager::setMouseCallback(onMouseReport);
     USBManager::begin();
 }
 
@@ -144,4 +145,15 @@ bool Bridge::checkDeviceSwitchCombo(const uint8_t *keys) {
     }
 
     return false;
+}
+
+void Bridge::onMouseReport(const uint8_t *data, size_t length) {
+    if (length < 3)
+        return;
+
+    uint8_t buttons = data[0];
+    int8_t x = (int8_t)data[1];
+    int8_t y = (int8_t)data[2];
+
+    _bleManager.sendMouseReport(buttons, x, y);
 }

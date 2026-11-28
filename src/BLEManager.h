@@ -33,6 +33,14 @@ class BLEManager {
      */
     void sendKeyboardReport(const uint8_t *keys, uint8_t modifiers);
 
+    /**
+     * @brief Sends a raw HID mouse report.
+     * @param buttons Mouse button state.
+     * @param x X-axis movement.
+     * @param y Y-axis movement.
+     */
+    void sendMouseReport(uint8_t buttons, int8_t x, int8_t y);
+
   private:
     BleCombo *_bleCombo;
 
